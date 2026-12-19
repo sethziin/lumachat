@@ -1,5 +1,12 @@
 # Alterações
 
+## 3.3.0
+
+- Botão Prévia antes de ativar a sobreposição transparente.
+- Prévia com fundo, seta de retorno e confirmação Ativar só chat.
+- Aviso de pausa movido para o cabeçalho, sem cobrir mensagens.
+- Testada migração real pelo atualizador original da 3.2.0, com rollback e preferências preservadas.
+
 ## 3.2.0
 
 - Atualizador automático com distribuição por Cloudflare/Wrangler.

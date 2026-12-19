@@ -24,11 +24,19 @@ def wait_for(condition,timeout=40):
         if value:return value
         time.sleep(.1)
     raise TimeoutError('Updater integration timed out')
+prior=[]
+for prior_path in (root/"dist").glob("LumaChat-*.exe"):
+    match=re.fullmatch(r"LumaChat-(\d+)\.(\d+)\.(\d+)\.exe",prior_path.name)
+    if match:
+        numbers=tuple(map(int,match.groups()))
+        if (3,2,0)<=numbers<tuple(parts):prior.append((numbers,prior_path))
+previous=max(prior)[1] if prior else None
 lines=[]
 def passed(text):lines.append('PASS '+text);print(lines[-1],flush=True)
 try:
+    if previous:passed("Migration uses the original updater from "+previous.name)
     for failure in (False,True):
-        case=fixtures/('rollback' if failure else 'success');case.mkdir(exist_ok=True);target=case/'LumaChat.exe';old=data+b'LUMA_OLD_FIXTURE';target.write_bytes(old);settings.write_text(golden,encoding='utf-8');(cache/f'LumaChat-{version}.exe').write_bytes(data)
+        case=fixtures/('rollback' if failure else 'success');case.mkdir(exist_ok=True);target=case/'LumaChat.exe';old=previous.read_bytes() if previous else data+b'LUMA_OLD_FIXTURE';target.write_bytes(old);settings.write_text(golden,encoding='utf-8');(cache/f'LumaChat-{version}.exe').write_bytes(data)
         parent_file=cache/'parent.json';parent_file.unlink(missing_ok=True)
         parent=subprocess.Popen([str(target),'--hold-updater-fixture','--updater-test'],cwd=case)
         def parent_info():
@@ -36,7 +44,7 @@ try:
                 value=json.loads(parent_file.read_text());return value if value['parent']==parent.pid else None
             except (OSError,ValueError):return None
         metadata=wait_for(parent_info);token=secrets.token_hex(16);job=metadata|{'token':token,'envelope':valid.read_text(),'test':True,'fail_health':failure};(cache/f'job-{token}.json').write_text(json.dumps(job),encoding='utf-8')
-        helper=subprocess.Popen([str(exe),'--apply-update',token,'--updater-test'],cwd=case)
+        helper=subprocess.Popen([str(previous or exe),'--apply-update',token,'--updater-test'],cwd=case)
         wait_for(lambda:(cache/f'waiting-{token}').exists());parent.terminate();parent.wait(timeout=5);code=helper.wait(timeout=40)
         outcome=json.loads((cache/f'result-{token}.json').read_text())
         if failure:

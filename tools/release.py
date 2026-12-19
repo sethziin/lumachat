@@ -29,11 +29,11 @@ except PermissionError:pass
 readme=(root/'README.md').read_text(encoding='utf-8')
 report=f'''# Luma Chat {version} — validação
 
-{len(checks)} verificações passaram: decodificação e emotes, fontes, layout, fundo único por comentário, campos, atalhos, modos e integração com a bandeja real do Windows. O ícone foi registrado pelo shell; ocultar, restaurar, abrir só chat e abrir configurações passaram. Fechar e minimizar foram verificados como ocultação para a bandeja, sem destruir a janela. Encerramento de diagnóstico removeu o ícone.
+{len(checks)} verificações passaram: decodificação e emotes, fontes, layout, fundo único por comentário, campos, atalhos, modos e integração com a bandeja real do Windows. A prévia com fundo e confirmação explícita foi conferida na janela real; o aviso de pausa foi movido para o cabeçalho. O ícone foi registrado pelo shell; ocultar, restaurar, abrir só chat e abrir configurações passaram. Fechar e minimizar foram verificados como ocultação para a bandeja, sem destruir a janela. Encerramento de diagnóstico removeu o ícone.
 
 Versão única em version.h: {version}. O empacotador verificou o recurso numérico do EXE ({'.'.join(map(str,file_parts))}) e recusa publicar o mesmo nome versionado com bytes diferentes. CMake, interface, diagnóstico e tooltip usam a mesma origem.
 
-Novo comportamento: o ícone do gato fica na bandeja. Clique restaura a interface completa e recupera o mouse. Botão direito oferece Restaurar interface, Mostrar só chat, Configurações, Ocultar para a bandeja e Sair. Fechar e minimizar recolhem o app; Sair o encerra. A seta escondida do canto foi removida. Atalhos e preferências existentes continuam válidos.
+Novo comportamento: o ícone do gato fica na bandeja. Clique restaura a interface completa e recupera o mouse. Botão direito oferece Restaurar interface, Mostrar só chat, Configurações, Ocultar para a bandeja e Sair. Fechar e minimizar recolhem o app; Sair o encerra. A seta escondida do canto foi removida. Atalhos e preferências existentes continuam válidos. O botão Prévia mostra o painel compacto com fundo e seta; Ativar só chat confirma a sobreposição transparente.
 
 Compilação MSVC C++17 /O2 /MT /W4 /WX aprovada. EXE único x64, {len(binary)} bytes; Inter, ícones e codecs incorporados. A proteção de captura não foi alterada nesta versão; o teste GDI disponível é da 3.0, e OBS não foi testado. A recuperação após reinício do Explorer está implementada via TaskbarCreated, mas o Explorer do usuário não foi reiniciado durante a validação.
 

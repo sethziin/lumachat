@@ -8,6 +8,7 @@ Digite o canal ou link da Twitch e clique em Conectar. O aplicativo é somente l
 
 - **Bandeja:** o gato branco fica na área de notificação do Windows, possivelmente dentro da seta de ícones ocultos. Clique no gato para restaurar a interface completa. Botão direito oferece Restaurar interface, Mostrar só chat, Configurações, Ocultar para a bandeja e Sair.
 - **Fechar e minimizar:** recolhem o aplicativo para a bandeja; ele continua recebendo mensagens. Para encerrar, escolha Sair no menu da bandeja. Se o ícone não puder ser registrado, o aplicativo usa minimizar/fechar normais para não deixar uma janela inacessível.
+- **Prévia:** mostra o chat compacto com fundo, seta para voltar e Ativar só chat para confirmar. O aviso de pausa fica no cabeçalho, sem cobrir comentários.
 - **Só chat:** mantém apenas as mensagens transparentes, mesmo com foco. Clique nas mensagens não abre o painel. Restaure pela bandeja ou pelo atalho; não há seta escondida no canto.
 - **Fundo por mensagem:** desenha um bloco único por comentário, mesmo com várias linhas. Pode ser desligado em Configurações para manter só letras e emotes.
 - **Fundo / Texto:** ajustam a transparência do painel completo e o tamanho do chat. Arraste o topo da interface completa para mover e use as bordas para redimensionar.
