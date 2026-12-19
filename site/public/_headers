@@ -1,0 +1,9 @@
+/stable/*
+  Cache-Control: no-store
+  X-Content-Type-Options: nosniff
+/releases/*
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: application/octet-stream
+  X-Content-Type-Options: nosniff
+/*
+  Referrer-Policy: no-referrer

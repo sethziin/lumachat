@@ -1,0 +1,7 @@
+FFZ modifier adaptations
+Copyright 2016 Dan Salvato LLC
+Source: https://github.com/FrankerFaceZ/FrankerFaceZ/blob/master/src/modules/chat/emotes.js
+Licensed under Apache-2.0.
+Changes: native C++ interpolation, Direct2D layout/transforms, premultiplied BGRA filters, and native modifier chaining.
+
+Lucide icons: original close, minus, and maximize-2 SVG paths compiled into Direct2D vector segments. Full ISC/MIT notices: icons/LICENSE.txt.

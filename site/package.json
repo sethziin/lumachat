@@ -1,0 +1,1 @@
+{"name":"lumachat-update-channel","private":true,"version":"1.0.0","scripts":{"deploy":"wrangler deploy","preview":"wrangler dev"},"devDependencies":{"wrangler":"4.176.0"}}

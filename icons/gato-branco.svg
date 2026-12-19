@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="672" viewBox="165 204 768 672" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Silhueta de gato — branco</title>
+  <g fill="#FFFFFF">
+    <path d="M 214 664 C 202 637 207 586 211 548 C 222 423 249 298 321 224 C 331 212 339 208 349 214 C 378 229 421 283 462 338 C 514 325 578 325 636 338 C 678 283 721 229 750 215 C 760 209 768 212 779 223 C 849 295 876 422 888 547 C 892 588 897 634 885 664 C 877 710 852 754 815 781 C 748 837 652 868 549 868 C 445 868 350 838 284 780 C 246 751 223 708 214 664 Z"/>
+  </g>
+  <g stroke="#FFFFFF" stroke-width="32" stroke-linecap="round">
+    <path d="M 224 680 L 190 676"/>
+    <path d="M 245 728 L 197 734"/>
+    <path d="M 283 761 L 245 778"/>
+    <path d="M 873 680 L 908 676"/>
+    <path d="M 853 728 L 901 734"/>
+    <path d="M 815 761 L 853 778"/>
+  </g>
+</svg>

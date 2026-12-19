@@ -1,0 +1,30 @@
+# Alterações
+
+## 3.2.0
+
+- Atualizador automático com distribuição por Cloudflare/Wrangler.
+- Manifestos assinados e verificação nativa CNG; instalação na próxima abertura.
+- Backup, verificação de inicialização e rollback automático.
+- Configurações e atalhos preservados e testados durante atualização e rollback.
+- Verificação manual pelo menu da bandeja ou Configurações → Ações.
+- Código aberto no GitHub sob Apache-2.0, sem chaves privadas ou dados de usuário.
+
+## 3.1.0
+
+- Adicionado ícone permanente na área de notificação do Windows, com gato branco.
+- Clique no ícone restaura a interface e recupera a interação com o mouse.
+- Menu da bandeja: restaurar, só chat, configurações, ocultar e sair.
+- Fechar e minimizar recolhem o aplicativo; Sair encerra e remove o ícone.
+- Recriação do ícone quando o Explorer reinicia, com nova tentativa se o shell estiver indisponível.
+- Removida a seta oculta no canto da sobreposição. Atalhos continuam disponíveis.
+- Centralizado o versionamento em version.h, com política SemVer documentada.
+
+## 3.0.2
+
+- Corrigido fundo duplicado em mensagens com mais de uma linha.
+- Cliques nas mensagens deixaram de expandir a interface.
+
+## 3.0.1
+
+- Corrigidos ícones da janela e abertura centralizada.
+- Adicionados botões individuais para editar atalhos.
