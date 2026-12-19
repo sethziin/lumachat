@@ -25,7 +25,7 @@ def wait_for(condition,timeout=40):
         time.sleep(.1)
     raise TimeoutError('Updater integration timed out')
 prior=[]
-for prior_path in (root/"dist").glob("LumaChat-*.exe"):
+for prior_path in [*(root/"dist").glob("LumaChat-*.exe"), *(root/"site/public/releases").glob("*/LumaChat-*.exe")]:
     match=re.fullmatch(r"LumaChat-(\d+)\.(\d+)\.(\d+)\.exe",prior_path.name)
     if match:
         numbers=tuple(map(int,match.groups()))
