@@ -19,6 +19,11 @@ updater_logs=root/"build/updater-fixtures"
 if (updater_logs/"unit.log").exists():
     envelope=json.loads((updater_logs/"valid.json").read_text(encoding="utf-8-sig"));tested=json.loads(envelope["payload"]);assert tested["sha256"]==digest,"Updater test fixture is stale"
     extra=(updater_logs/"unit.log").read_text()+(updater_logs/"integration.log").read_text();more=[line for line in extra.splitlines() if line.startswith(("PASS ","FAIL "))];assert more and all(line.startswith("PASS ") for line in more);checks+=more
+instance_logs=root/'build/single-instance-tests'
+assert (instance_logs/'binary.sha256').read_text().strip()==digest,'Single-instance tests are stale'
+instance_checks=(instance_logs/'results.log').read_text().splitlines()
+assert len(instance_checks)>=7 and all(line.startswith('PASS ') for line in instance_checks)
+checks+=instance_checks
 name=f'LumaChat-{version}.exe'
 for folder in [dist,dest]:
     target=folder/name

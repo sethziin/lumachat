@@ -39,3 +39,5 @@ Atualizações: a verificação aparece antes do chat. Se houver novidade, uma t
 Os cabeçalhos usam apenas luma e o gato branco. As duas janelas usam cantos com alfa por pixel e antialiasing, sem moldura nativa. O modo só chat não desenha contorno ao redor da janela.
 
 Licenças em THIRD-PARTY.md e LICENCAS.txt.
+
+O Luma mantém uma única instância por sessão do Windows. Abrir outra cópia restaura a janela existente da bandeja, sem criar outro ícone ou conexão.

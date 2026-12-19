@@ -1,5 +1,11 @@
 # Alterações
 
+## 3.4.2
+
+- Apenas uma instância do Luma pode ficar aberta por sessão do Windows, mesmo usando cópias em pastas diferentes.
+- Abrir novamente restaura o app existente da bandeja e recupera a interface.
+- A proteção aguarda a saída do app durante atualizações e é liberada automaticamente se o processo encerrar.
+
 ## 3.4.1
 
 - Removida a moldura DWM que aparecia ao redor do chat transparente.
