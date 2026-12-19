@@ -7,9 +7,13 @@ Fonte aberto: https://github.com/sethziin/lumachat
 
 Baixe a versão 3.2.0 ou posterior uma vez e abra o EXE normalmente. Versões anteriores não contêm o atualizador e não conseguem se atualizar sozinhas para esta primeira versão.
 
-O app consulta o canal estável cerca de dez segundos depois de abrir e a cada seis horas enquanto estiver aberto. Uma atualização nova é baixada em segundo plano, validada e preparada. Ela é instalada na próxima abertura, evitando reiniciar o chat durante a transmissão. Também existe Verificar atualizações em Configurações → Ações e no menu da bandeja.
+A partir de 3.4.0, a verificação aparece primeiro, antes da janela de chat. Se não houver versão mais nova, o chat abre normalmente. Se houver, uma tela mostra as novidades assinadas e pergunta se deseja atualizar agora ou depois.
 
-Fechar pelo X apenas recolhe para a bandeja. Para aplicar uma versão pronta, escolha Sair e abra novamente, ou deixe para a próxima vez em que usar o aplicativo. Não precisa baixar outro EXE manualmente.
+Atualizar agora inicia o download, mostra porcentagem e bytes recebidos, verifica o arquivo e reinicia para instalar. Depois abre ou mantém o chat funcionando, sem instalar. Se adiar durante um download, o arquivo pode terminar de baixar, mas a instalação continua dependendo de confirmação. Um download já pronto não é instalado automaticamente ao abrir novamente.
+
+O app continua verificando a cada seis horas enquanto estiver aberto. Verificar atualizações, em Configurações → Ações ou na bandeja, abre a mesma tela manualmente. Falha na verificação inicial não bloqueia o uso do chat; a versão atual é mantida.
+
+As versões 3.2/3.3 ainda usam seu mecanismo anterior para migrar uma primeira vez para 3.4. Depois que esta versão está instalada, o novo fluxo de confirmação passa a valer. Versões anteriores à 3.2 precisam receber um EXE com atualizador uma vez.
 
 As preferências continuam em `%LOCALAPPDATA%\LumaChat\settings.ini`. O atualizador troca apenas o executável, preservando o caminho original para manter atalhos do Windows. Ele não apaga configurações nem redefine as combinações de teclas. A pasta precisa permitir gravação pelo seu usuário; não coloque o EXE em um diretório protegido que exija administração.
 

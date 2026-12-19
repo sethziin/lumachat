@@ -1,5 +1,14 @@
 # Alterações
 
+## 3.4.0
+
+- Tela de atualização com novidades e confirmação antes de instalar.
+- Barra de progresso com porcentagem real do download.
+- Verificação de atualização antes da abertura do chat.
+- Escolher Depois permite continuar usando o app sem instalar.
+- Cantos nativos do Windows nas janelas opacas e cabeçalhos unificados em luma.
+- Preferências e atalhos preservados, com recuperação da versão anterior em caso de falha.
+
 ## 3.3.0
 
 - Botão Prévia antes de ativar a sobreposição transparente.

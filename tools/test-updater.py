@@ -5,7 +5,7 @@ root=Path(__file__).resolve().parents[1];exe=root/'build/LumaChat.exe';fixtures=
 parts=[]
 import re
 for part in ('MAJOR','MINOR','PATCH'):parts.append(int(re.search(r'^#define LUMA_VERSION_'+part+r' (\d+)$',(root/'version.h').read_text(),re.M)[1]))
-version='.'.join(map(str,parts));data=exe.read_bytes();manifest={'schema':1,'app':'LumaChat','channel':'stable','platform':'windows-x64','version':version,'url':f'https://lumachat-updates.lpn688c.workers.dev/releases/{version}/LumaChat-{version}.exe','size':len(data),'sha256':hashlib.sha256(data).hexdigest()}
+version='.'.join(map(str,parts));data=exe.read_bytes();manifest={'schema':1,'app':'LumaChat','channel':'stable','platform':'windows-x64','version':version,'url':f'https://lumachat-updates.lpn688c.workers.dev/releases/{version}/LumaChat-{version}.exe','size':len(data),'sha256':hashlib.sha256(data).hexdigest(),'notes':['Confirmação antes da instalação.','Barra de progresso e novidades da versão.']}
 def sign(name,values):
     source=fixtures/(name+'.payload.json');destination=fixtures/(name+'.json');source.write_text(json.dumps(values,separators=(',',':')),encoding='utf-8')
     subprocess.run([shutil.which('pwsh') or 'powershell','-NoProfile','-File',str(root/'tools/sign-update.ps1'),'-Manifest',str(source),'-Output',str(destination)],check=True,stdout=subprocess.DEVNULL)

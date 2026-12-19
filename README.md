@@ -34,4 +34,8 @@ main.cpp contém janela/rede/composição; tray.h integra a bandeja; preferences
 
 Diagnósticos: --ui-test roda integração e encerra; --feature-test --sandbox mostra mensagens locais com emotes e quebras de linha; --channel-audit --capture-test --sandbox conecta a theaquarelly com sondas locais e verifica captura. Nenhum teste publica mensagens na Twitch. Use sem parâmetros no dia a dia.
 
-Atualizações automáticas: o app baixa novas versões da Cloudflare em segundo plano e instala na próxima abertura, preservando o INI e os atalhos. A versão anterior é recuperada se a inicialização nova falhar. Veja UPDATES.md para detalhes e publicação com Wrangler. Código aberto: https://github.com/sethziin/lumachat. Não há serviço ou tarefa agendada instalada. Licenças em THIRD-PARTY.md e LICENCAS.txt.
+Atualizações: a verificação aparece antes do chat. Se houver novidade, uma tela mostra a versão, as mudanças e as opções Atualizar agora e Depois. O download tem progresso real e só começa com confirmação; Depois não autoriza instalação na próxima abertura. Durante o uso, o app também verifica periodicamente. Configurações e atalhos são mantidos, com rollback se a nova versão não iniciar. Veja UPDATES.md para o fluxo completo e publicação via Wrangler. Código aberto: https://github.com/sethziin/lumachat. Não há serviço ou tarefa agendada instalada.
+
+Os cabeçalhos usam apenas luma e o gato branco. No Windows 11, o DWM desenha cantos e bordas das janelas opacas; os modos que precisam de alfa por pixel mantêm composição transparente com antialiasing.
+
+Licenças em THIRD-PARTY.md e LICENCAS.txt.

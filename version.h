@@ -1,7 +1,7 @@
 #pragma once
 // Authoritative release version: change only these three numbers.
 #define LUMA_VERSION_MAJOR 3
-#define LUMA_VERSION_MINOR 3
+#define LUMA_VERSION_MINOR 4
 #define LUMA_VERSION_PATCH 0
 #define LUMA_STRINGIFY_INNER(value) #value
 #define LUMA_STRINGIFY(value) LUMA_STRINGIFY_INNER(value)

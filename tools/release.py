@@ -33,9 +33,11 @@ report=f'''# Luma Chat {version} — validação
 
 Versão única em version.h: {version}. O empacotador verificou o recurso numérico do EXE ({'.'.join(map(str,file_parts))}) e recusa publicar o mesmo nome versionado com bytes diferentes. CMake, interface, diagnóstico e tooltip usam a mesma origem.
 
-Novo comportamento: o ícone do gato fica na bandeja. Clique restaura a interface completa e recupera o mouse. Botão direito oferece Restaurar interface, Mostrar só chat, Configurações, Ocultar para a bandeja e Sair. Fechar e minimizar recolhem o app; Sair o encerra. A seta escondida do canto foi removida. Atalhos e preferências existentes continuam válidos. O botão Prévia mostra o painel compacto com fundo e seta; Ativar só chat confirma a sobreposição transparente.
+Novo comportamento: o ícone do gato fica na bandeja. Clique restaura a interface completa e recupera o mouse. Botão direito oferece Restaurar interface, Mostrar só chat, Configurações, Ocultar para a bandeja e Sair. Fechar e minimizar recolhem o app; Sair o encerra. A seta escondida do canto foi removida. Atalhos e preferências existentes continuam válidos. A tela de atualização mostra novidades e progresso, pede confirmação e aparece antes do chat. Depois não autoriza instalação silenciosa na próxima abertura. Os cabeçalhos mostram apenas luma, com DWM nas janelas opacas suportadas. O botão Prévia mostra o painel compacto com fundo e seta; Ativar só chat confirma a sobreposição transparente.
 
-Compilação MSVC C++17 /O2 /MT /W4 /WX aprovada. EXE único x64, {len(binary)} bytes; Inter, ícones e codecs incorporados. A proteção de captura não foi alterada nesta versão; o teste GDI disponível é da 3.0, e OBS não foi testado. A recuperação após reinício do Explorer está implementada via TaskbarCreated, mas o Explorer do usuário não foi reiniciado durante a validação.
+Compilação MSVC C++17 /O2 /MT /W4 /WX aprovada. EXE único x64, {len(binary)} bytes; Inter, ícones e codecs incorporados. A captura privada foi repetida neste ciclo: afinidade 17 e cinco pontos GDI aprovados, incluindo a alternância entre DWM opaco e composição transparente. OBS não foi testado. A recuperação após reinício do Explorer está implementada via TaskbarCreated, mas o Explorer do usuário não foi reiniciado durante a validação.
+
+A verificação inicial foi exercitada pela rede real antes de mostrar o chat. Os testes confirmaram download somente após consentimento, adiamento sem instalação, progresso por bytes e recuperação da versão anterior. O DWM foi confirmado nas janelas opacas, sem regiões de recorte; a transparência continua usando composição por pixel.
 
 Fonte ativo: D:\\projetos\\LumaChat. Histórico e política em CHANGELOG.md e VERSIONING.md. Atualizador automático via Cloudflare implementado. Testes verificaram atualização, falha de inicialização, rollback e preservação de preferências/atalhos. Código aberto: https://github.com/sethziin/lumachat. Manual técnico: UPDATES.md.
 
@@ -48,7 +50,7 @@ if not archive_path.exists():
     with zipfile.ZipFile(archive_path,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
         for base,dirs,files in os.walk(root):
             relative_base=Path(base).relative_to(root)
-            dirs[:]=[name for name in dirs if name not in ["build","dist",".git","node_modules",".wrangler","__pycache__",".publisher"] and not (relative_base==Path("tests") and name in ["fixtures","results"])]
+            dirs[:]=[name for name in dirs if name not in ["build","dist",".git","node_modules",".wrangler","__pycache__",".publisher"] and not (relative_base==Path("tests") and name in ["fixtures","results"]) and not (relative_base==Path("site/public") and name in ["releases","stable"])]
             for filename in files:
                 path=Path(base)/filename;relative=path.relative_to(root)
                 if path.suffix.lower() in [".log",".obj",".res",".exe",".zip",".dpapi",".pem",".pfx",".key"] or filename.startswith(".env"):continue
