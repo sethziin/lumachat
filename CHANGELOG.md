@@ -1,5 +1,11 @@
 # Alterações
 
+## 3.4.1
+
+- Removida a moldura DWM que aparecia ao redor do chat transparente.
+- Restaurados os cantos suaves por alfa por pixel no app principal.
+- Aplicados os mesmos cantos suaves à janela de atualização, sem recorte serrilhado.
+
 ## 3.4.0
 
 - Tela de atualização com novidades e confirmação antes de instalar.

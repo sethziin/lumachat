@@ -36,6 +36,6 @@ Diagnósticos: --ui-test roda integração e encerra; --feature-test --sandbox m
 
 Atualizações: a verificação aparece antes do chat. Se houver novidade, uma tela mostra a versão, as mudanças e as opções Atualizar agora e Depois. O download tem progresso real e só começa com confirmação; Depois não autoriza instalação na próxima abertura. Durante o uso, o app também verifica periodicamente. Configurações e atalhos são mantidos, com rollback se a nova versão não iniciar. Veja UPDATES.md para o fluxo completo e publicação via Wrangler. Código aberto: https://github.com/sethziin/lumachat. Não há serviço ou tarefa agendada instalada.
 
-Os cabeçalhos usam apenas luma e o gato branco. No Windows 11, o DWM desenha cantos e bordas das janelas opacas; os modos que precisam de alfa por pixel mantêm composição transparente com antialiasing.
+Os cabeçalhos usam apenas luma e o gato branco. As duas janelas usam cantos com alfa por pixel e antialiasing, sem moldura nativa. O modo só chat não desenha contorno ao redor da janela.
 
 Licenças em THIRD-PARTY.md e LICENCAS.txt.
