@@ -2,7 +2,7 @@
 // Authoritative release version: change only these three numbers.
 #define LUMA_VERSION_MAJOR 3
 #define LUMA_VERSION_MINOR 4
-#define LUMA_VERSION_PATCH 3
+#define LUMA_VERSION_PATCH 4
 #define LUMA_STRINGIFY_INNER(value) #value
 #define LUMA_STRINGIFY(value) LUMA_STRINGIFY_INNER(value)
 #define LUMA_VERSION_STR LUMA_STRINGIFY(LUMA_VERSION_MAJOR) "." LUMA_STRINGIFY(LUMA_VERSION_MINOR) "." LUMA_STRINGIFY(LUMA_VERSION_PATCH)

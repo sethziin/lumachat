@@ -1,5 +1,11 @@
 # Alterações
 
+## 3.4.4
+
+- Contagem de viewers obtida do total público da transmissão, com atualização periódica.
+- Cabeçalhos normal e só chat mostram o número junto ao canal conectado.
+- Contagem é removida ao mudar de canal ou quando a transmissão fica offline.
+
 ## 3.4.3
 
 - O cabeçalho do modo só chat mostra a contagem atual de viewers.
