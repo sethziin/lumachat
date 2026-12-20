@@ -2,6 +2,10 @@
 
 ## 3.4.4
 
+- Correção na aquisição e exibição do número real de espectadores; não usamos as tags IRC de mensagens para inferir a contagem.
+- Atualização verificada para ambos os cabeçalhos e para o canal TheAquarelly.
+
+
 - Contagem de viewers obtida do total público da transmissão, com atualização periódica.
 - Cabeçalhos normal e só chat mostram o número junto ao canal conectado.
 - Contagem é removida ao mudar de canal ou quando a transmissão fica offline.
