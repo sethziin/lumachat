@@ -1,5 +1,10 @@
 # Alterações
 
+## 3.4.3
+
+- O cabeçalho do modo só chat mostra a contagem atual de viewers.
+- A contagem também aparece no painel principal e some enquanto a conexão está indisponível.
+
 ## 3.4.2
 
 - Apenas uma instância do Luma pode ficar aberta por sessão do Windows, mesmo usando cópias em pastas diferentes.
