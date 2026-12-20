@@ -1,0 +1,5 @@
+#define LUMA_TESTS
+#define wWinMain LumaNetworkEmbeddedMain
+#include "../main.cpp"
+#include <iostream>
+int main(){std::vector<BYTE>bytes;if(!updates::fetch(UpdateManifestPath,65536,bytes)){std::cout<<"FAIL public HTTPS manifest\n";return 1;}std::cout<<"PASS public HTTPS manifest\n";updates::Manifest manifest;if(!updates::parseManifest(std::string(bytes.begin(),bytes.end()),manifest)){std::cout<<"FAIL public manifest signature\n";return 2;}std::cout<<"PASS public manifest signature\n";if(manifest.version!=LUMA_VERSION_STR){std::cout<<"FAIL server is not serving expected release " LUMA_VERSION_STR "\n";return 5;}std::wstring path=L"/releases/"+wide(manifest.version)+L"/LumaChat-"+wide(manifest.version)+L".exe";if(!updates::fetch(path,manifest.size,bytes)){std::cout<<"FAIL public executable download\n";return 3;}std::cout<<"PASS public executable download\n";std::wstring file=L"build\\network-download.exe";if(!updates::writeAtomic(file,bytes)||!updates::binaryMatches(file,manifest)){std::cout<<"FAIL public executable hash and version\n";return 4;}std::cout<<"PASS public executable hash and version\nVERSION "<<manifest.version<<"\n";return 0;}

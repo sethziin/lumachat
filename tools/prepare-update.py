@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,re,shutil
 root=Path(__file__).resolve().parents[1];header=(root/'version.h').read_text();version='.'.join(re.search(r'^#define LUMA_VERSION_'+part+r' (\d+)$',header,re.M)[1] for part in ['MAJOR','MINOR','PATCH'])
-exe=root/'dist'/f'LumaChat-{version}.exe';data=exe.read_bytes();public=root/'site/public';release=public/'releases'/version;release.mkdir(parents=True,exist_ok=True);target=release/exe.name
+exe=root/'dist'/version/f'LumaChat-{version}.exe';data=exe.read_bytes();public=root/'site/public';release=public/'releases'/version;release.mkdir(parents=True,exist_ok=True);target=release/exe.name
 if target.exists() and target.read_bytes()!=data:raise SystemExit('Refusing to change an existing hosted release. Bump version.h.')
 shutil.copyfile(exe,target);(public/'stable').mkdir(exist_ok=True)
 manifest={'schema':1,'app':'LumaChat','channel':'stable','platform':'windows-x64','version':version,'url':f'https://lumachat-updates.lpn688c.workers.dev/releases/{version}/{exe.name}','size':len(data),'sha256':hashlib.sha256(data).hexdigest()}

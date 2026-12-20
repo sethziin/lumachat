@@ -2,10 +2,10 @@
 from pathlib import Path
 import argparse,ctypes,hashlib,json,re,shutil,struct,zipfile,os
 
-parser=argparse.ArgumentParser();parser.add_argument('--deliveries',type=Path,required=True);args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--deliveries',type=Path);args=parser.parse_args()
 root=Path(__file__).resolve().parents[1];header=(root/'version.h').read_text()
 parts=[int(re.search(r'^#define LUMA_VERSION_'+part+r' (\d+)$',header,re.M)[1]) for part in ['MAJOR','MINOR','PATCH']]
-version='.'.join(map(str,parts));dist=root/'dist';dist.mkdir(exist_ok=True);dest=args.deliveries.resolve();dest.mkdir(parents=True,exist_ok=True)
+version='.'.join(map(str,parts));dist=root/'dist'/version;dist.mkdir(parents=True,exist_ok=True);dest=args.deliveries.resolve() if args.deliveries else None
 binary_path=root/'build/LumaChat.exe';binary=binary_path.read_bytes();digest=hashlib.sha256(binary).hexdigest()
 api=ctypes.windll.version;size=api.GetFileVersionInfoSizeW(str(binary_path),None);assert size
 buffer=ctypes.create_string_buffer(size);assert api.GetFileVersionInfoW(str(binary_path),0,size,buffer)
@@ -25,31 +25,29 @@ instance_checks=(instance_logs/'results.log').read_text().splitlines()
 assert len(instance_checks)>=7 and all(line.startswith('PASS ') for line in instance_checks)
 checks+=instance_checks
 name=f'LumaChat-{version}.exe'
-for folder in [dist,dest]:
-    target=folder/name
-    if target.exists() and target.read_bytes()!=binary:raise SystemExit(f'Release already published with different contents: {target}. Bump version.h.')
-for folder in [dist,dest]:(folder/name).write_bytes(binary)
-try:(dist/'LumaChat.exe').write_bytes(binary)
-except PermissionError:pass
-readme=(root/'README.md').read_text(encoding='utf-8')
-report=f'''# Luma Chat {version} — validação
+target=dist/name
+if target.exists() and target.read_bytes()!=binary:
+    raise SystemExit(f'Immutable release already exists: {target}. Bump version.h.')
+target.write_bytes(binary)
+report=f"""# Luma {version} — validação
 
-{len(checks)} verificações passaram: decodificação e emotes, fontes, layout, fundo único por comentário, campos, atalhos, modos e integração com a bandeja real do Windows. A prévia com fundo e confirmação explícita foi conferida na janela real; o aviso de pausa foi movido para o cabeçalho. O ícone foi registrado pelo shell; ocultar, restaurar, abrir só chat e abrir configurações passaram. Fechar e minimizar foram verificados como ocultação para a bandeja, sem destruir a janela. Encerramento de diagnóstico removeu o ícone.
+{len(checks)} verificações aprovadas: emotes, fontes, interface, atalhos, bandeja, transparência, consentimento de atualização, migração, rollback e instância única.
 
-Versão única em version.h: {version}. O empacotador verificou o recurso numérico do EXE ({'.'.join(map(str,file_parts))}) e recusa publicar o mesmo nome versionado com bytes diferentes. CMake, interface, diagnóstico e tooltip usam a mesma origem.
-
-Novo comportamento: o ícone do gato fica na bandeja. Clique restaura a interface completa e recupera o mouse. Botão direito oferece Restaurar interface, Mostrar só chat, Configurações, Ocultar para a bandeja e Sair. Fechar e minimizar recolhem o app; Sair o encerra. A seta escondida do canto foi removida. Atalhos e preferências existentes continuam válidos. A tela de atualização mostra novidades e progresso, pede confirmação e aparece antes do chat. Depois não autoriza instalação silenciosa na próxima abertura. Os cabeçalhos mostram apenas luma, com cantos suaves por alfa por pixel nas duas janelas. O botão Prévia mostra o painel compacto com fundo e seta; Ativar só chat confirma a sobreposição transparente.
-
-Compilação MSVC C++17 /O2 /MT /W4 /WX aprovada. EXE único x64, {len(binary)} bytes; Inter, ícones e codecs incorporados. A captura privada foi repetida neste ciclo: afinidade 17 e cinco pontos GDI aprovados, com composição transparente por pixel. OBS não foi testado. A recuperação após reinício do Explorer está implementada via TaskbarCreated, mas o Explorer do usuário não foi reiniciado durante a validação.
-
-A verificação inicial foi exercitada pela rede real antes de mostrar o chat. Os testes confirmaram download somente após consentimento, adiamento sem instalação, progresso por bytes e recuperação da versão anterior. As duas janelas usam alfa por pixel, sem moldura nativa ou regiões de recorte.
-
-Fonte ativo: D:\\projetos\\LumaChat. Histórico e política em CHANGELOG.md e VERSIONING.md. Atualizador automático via Cloudflare implementado. Testes verificaram atualização, falha de inicialização, rollback e preservação de preferências/atalhos. Código aberto: https://github.com/sethziin/lumachat. Manual técnico: UPDATES.md.
+Compilação C++17 /O2 /MT /W4 /WX. Recurso de versão do EXE: {'.'.join(map(str,file_parts))}.
 
 SHA-256: `{digest}`
-'''
-for folder in [dist,dest]:
-    (folder/'TESTES.md').write_text(report,encoding='utf-8');(folder/'LEIA-ME.md').write_text(readme,encoding='utf-8');(folder/'VERSIONING.md').write_text((root/'VERSIONING.md').read_text(encoding='utf-8'),encoding='utf-8');(folder/'CHANGELOG.md').write_text((root/'CHANGELOG.md').read_text(encoding='utf-8'),encoding='utf-8');(folder/'ui-integration-test.log').write_text(ui,encoding='utf-8');(folder/'emotes-test.log').write_text('\n'.join(line for line in decoder.splitlines() if line.startswith(('PASS ','DETAIL ')))+'\n',encoding='utf-8')
+
+Relatórios detalhados nesta pasta. Testes de rede/captura adicionais, quando executados, têm seus próprios registros. OBS não foi testado.
+"""
+(dist/'TESTES.md').write_text(report,encoding='utf-8')
+for filename in ['README.md','CHANGELOG.md','VERSIONING.md','UPDATES.md','LICENCAS.txt']:
+    shutil.copyfile(root/filename,dist/filename)
+evidence=dist/'validation';evidence.mkdir(exist_ok=True)
+(evidence/'interface.log').write_text(ui,encoding='utf-8')
+(evidence/'emotes.log').write_text('\n'.join(checks)+'\n',encoding='utf-8')
+for filename in ['unit.log','integration.log']:
+    shutil.copyfile(updater_logs/filename,evidence/('updater-'+filename))
+shutil.copyfile(instance_logs/'results.log',evidence/'single-instance.log')
 archive_path=dist/f'LumaChat-source-{version}.zip'
 if not archive_path.exists():
     with zipfile.ZipFile(archive_path,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
@@ -60,7 +58,9 @@ if not archive_path.exists():
                 path=Path(base)/filename;relative=path.relative_to(root)
                 if path.suffix.lower() in [".log",".obj",".res",".exe",".zip",".dpapi",".pem",".pfx",".key"] or filename.startswith(".env"):continue
                 archive.write(path,relative.as_posix())
-shutil.copyfile(archive_path,dest/archive_path.name);shutil.copyfile(archive_path,dest/'LumaChat-source.zip');shutil.copyfile(archive_path,dist/'LumaChat-source.zip')
 manifest={'version':version,'artifact':name,'size':len(binary),'sha256':digest,'tests_passed':len(checks)}
-for folder in [dist,dest]:(folder/f'release-{version}.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
+(dist/'release.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
+if dest:
+    dest.mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(target,dest/'LumaChat.exe')
 print(json.dumps(manifest,indent=2))

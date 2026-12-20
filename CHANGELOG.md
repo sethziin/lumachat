@@ -1,5 +1,12 @@
 # Alterações
 
+## 3.4.6
+
+- Canal e espectadores em blocos com o mesmo fundo das mensagens.
+- Ícone de olho nativo do Windows e contador apenas numérico.
+- Primeira consulta de espectadores começa imediatamente ao conectar ou trocar de canal.
+- Pacotes organizados por versão, com uma única cópia de entrega e relatórios separados.
+
 ## 3.4.5
 
 - Faixa exclusiva no topo do modo só chat para canal e viewers.

@@ -41,3 +41,7 @@ Os cabeçalhos usam apenas luma e o gato branco. As duas janelas usam cantos com
 Licenças em THIRD-PARTY.md e LICENCAS.txt.
 
 O Luma mantém uma única instância por sessão do Windows. Abrir outra cópia restaura a janela existente da bandeja, sem criar outro ícone ou conexão.
+
+## Organização local
+
+O projeto ativo fica em `D:\Projetos\LumaChat`. Código e recursos permanecem na raiz e nas pastas `fonts`, `icons`, `vendor`, `site`, `tools` e `tests`. Arquivos gerados ficam em `build/`. Cada pacote validado fica em `dist/<versão>/`, com EXE, fonte, manifesto e `validation/`. A pasta de entrega contém somente `LumaChat.exe`; o GitHub Releases guarda as versões públicas. Preferências ficam em `%LOCALAPPDATA%\LumaChat` e a instalação em `%LOCALAPPDATA%\Programs\Luma`.
