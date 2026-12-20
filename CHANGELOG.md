@@ -1,5 +1,10 @@
 # Alterações
 
+## 3.4.5
+
+- Faixa exclusiva no topo do modo só chat para canal e viewers.
+- Mensagens começam abaixo dessa faixa, sem sobrepor nem encobrir a contagem.
+
 ## 3.4.4
 
 - Correção na aquisição e exibição do número real de espectadores; não usamos as tags IRC de mensagens para inferir a contagem.
